@@ -1,0 +1,189 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 395: Reverse Littlewood-Offord at Radius sqrt(2) and Sharpness"
+  description: >-
+    Lean 4 formalization of the complete resolution of Erdős Problem 395 on the
+    reverse Littlewood-Offord problem for unit complex numbers. He, Juškevičius,
+    Narayanan, and Spiro (2024, arXiv:2408.11034, Theorem 1.1) proved that for
+    any n >= 1 unit complex numbers z_1, ..., z_n and uniformly random signs
+    e_i in {-1, +1}, the probability that |sum_i e_i z_i| <= sqrt(2) is at least
+    c / n for an absolute constant c > 0 (Erdos395.erdos_395). Together with the
+    main lower bound, this repository proves both sharpness statements in
+    FormalConjectures/ErdosProblems/395.lean: Carnielli and Carolino's (2011)
+    observation that Erdős's original radius-1 threshold fails for even n
+    (Erdos395.erdos_395.variants.one), and the O(1/n) upper bound showing that
+    order 1/n is best possible at radius sqrt(2) (Erdos395.erdos_395.variants.sharp).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05A20", "60C05"]
+
+sources:
+  - title: "The Reverse Littlewood-Offord problem of Erdős"
+    authors:
+      - "Xiaoyu He"
+      - "Tomas Juškevičius"
+      - "Bhargav Narayanan"
+      - "Sam Spiro"
+    id: "arXiv:2408.11034"
+    type: "article"
+    location: "Theorem 1.1 and Sections 2-3 (arXiv:2408.11034v1, 2024)"
+    relationship: "adapts"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves Theorem 1.1 (Erdos395.erdos_395). Our Lean proof follows the
+      pairing, second-moment collision, and stability structure of Sections 2-3
+      while replacing all trigonometric angle calculations (arg, sin, cos,
+      arcsin(0.1), 7*pi/24) with direct inner-product semicircle monotonicity,
+      orthogonal sum-and-difference bases, and the rational threshold 3/5.
+  - title: "Adjusting a conjecture of Erdős"
+    authors:
+      - "Walter Carnielli"
+      - "Pietro K. Carolino"
+    id: "Contrib. Discrete Math. 6 (2011), 154-159"
+    type: "article"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+    note: >-
+      Observes that Erdős's original radius-1 formulation fails when n is even
+      (formalized as Erdos395.erdos_395.variants.one) and proposes adjusting the
+      radius to sqrt(2).
+  - title: "FormalConjectures/ErdosProblems/395.lean in google-deepmind/formal-conjectures"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/ErdosProblems/395.lean"
+    type: "formalization"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      The definition Erdos395.signedSumCount and the three statements
+      Erdos395.erdos_395, Erdos395.erdos_395.variants.one, and
+      Erdos395.erdos_395.variants.sharp in Challenge.lean and Solution.lean are
+      copied verbatim from this file.
+  - title: "Erdős Problem 395"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/395"
+    type: "web page"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Records Problem 395, the radius-1 counterexample, and that 1/n is best
+      possible at radius sqrt(2). The explicit C = 8 counting proof for
+      erdos_395.variants.sharp in Erdos395/Sharp.lean was written independently.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      Uses FormalConjectures/ErdosProblems/395.lean (Apache-2.0) verbatim for
+      Erdos395.signedSumCount and all three target theorem statements in
+      Challenge.lean.
+  - id: "https://github.com/plby/lean-proofs"
+    relationship: "independent"
+    note: >-
+      src/latest/ErdosProblems/Erdos395.lean in plby/lean-proofs proves an
+      equivalent formulation of the HJNS24 lower bound against custom SignVec
+      and uniformProbability definitions using trigonometric angle intervals
+      (~4,096 lines; repository has no open-source license). No code was copied
+      from plby/lean-proofs: the present formalization is written independently
+      from scratch against FormalConjectures' signedSumCount using a
+      trigonometry-free algebraic proof (~2,900 lines) and also proves
+      variants.one and variants.sharp.
+
+status:
+  scope: >-
+    Proves all three solved statements in FormalConjectures/ErdosProblems/395.lean:
+    Erdos395.erdos_395 (lower bound c / n at radius sqrt(2)),
+    Erdos395.erdos_395.variants.one (disproof of radius 1), and
+    Erdos395.erdos_395.variants.sharp (upper bound C / n with C = 8 showing
+    1 / n is sharp). Higher-dimensional extensions (d >= 3 in HJNS24) are
+    outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos395.erdos_395"
+      file: "Solution.lean"
+    - declaration: "Erdos395.erdos_395.variants.one"
+      file: "Solution.lean"
+    - declaration: "Erdos395.erdos_395.variants.sharp"
+      file: "Solution.lean"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "Gemini (Google)"]
+      framework: "Gemini web app in Task mode (proof development) and Claude Code (independent compilation and comparator checks)"
+      tool_setup: >-
+        AI coding agents designed the trigonometry-free proof adaptation of
+        HJNS24, wrote the modular Lean 4 development (Defs, ZeroTrigCore,
+        PairingEngine, PairingProb, EvenCase, MainGlue, Sharp), and verified all
+        declarations against Challenge.lean with lake comparator (Lean, NanoDa,
+        and con-ron kernels) on Lean v4.37.0-rc1. No human edited the Lean
+        source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human asked the agents to formalize the solved statements of Erdős
+        Problem 395 in formal-conjectures, combining the main theorem of He,
+        Juškevičius, Narayanan, and Spiro (2024) with the sharpness statements.
+  spend_usd: "not tracked"
+  notes: >-
+    Produced by AI coding agents and mechanically verified by Lean, NanoDa, and
+    con-ron via lake comparator. The human author directed the work and is
+    responsible for the repository, without line-by-line manual proof review.
+
+fidelity:
+  divergences: >-
+    None in the statements: signedSumCount and all three theorem declarations
+    match FormalConjectures/ErdosProblems/395.lean character-for-character
+    (importing Mathlib directly instead of FormalConjecturesUtil).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements were compared textually with FormalConjectures/ErdosProblems/395.lean.
+    lake comparator from Lean v4.37.0-rc1 accepted Solution against Challenge
+    across all three kernels (Lean default kernel, NanoDa, and con-ron), and
+    every theorem depends only on propext, Classical.choice, and Quot.sound.
+
+alignment:
+  namespace: "Erdos395"
+  statements:
+    - source: "He, Juškevičius, Narayanan, and Spiro (2024), Theorem 1.1; FormalConjectures/ErdosProblems/395.lean"
+      lean: "Erdos395.erdos_395"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+    - source: "Carnielli and Carolino (2011); FormalConjectures/ErdosProblems/395.lean"
+      lean: "Erdos395.erdos_395.variants.one"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+    - source: "Erdős Problem 395 sharpness of 1/n; FormalConjectures/ErdosProblems/395.lean"
+      lean: "Erdos395.erdos_395.variants.sharp"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; Xiaoyu He, Tomas Juškevičius, Bhargav Narayanan, and Sam Spiro;
+  Walter Carnielli and Pietro K. Carolino; google-deepmind/formal-conjectures;
+  Thomas Bloom's erdosproblems.com.
